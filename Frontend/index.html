@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack - Personal Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>FinTrack</h1>
+    <nav>
+        <a href="#transactions">Transactions</a>
+        <a href="#budget">Budget</a>
+        <a href="#savings">Savings</a>
+        <a href="#subscriptions">Subscriptions</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#health">Health Score</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Welcome to FinTrack!</h2>
+        <p>Manage your money. Track your spending. Reach your goals.</p>
+    </section>
+
+    <!-- FINANCIAL SUMMARY -->
+    <section class="summary">
+        <div class="summary-card">
+            <h3>Total Income</h3>
+            <p id="totalIncome">₹0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Expenses</h3>
+            <p id="totalExpenses">₹0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Available Balance</h3>
+            <p id="balance">₹0</p>
+        </div>
+    </section>
+
+    <!-- FEATURE 1 -->
+    <section class="section" id="transactions">
+        <h2>Income & Expense Management</h2>
+
+        <form id="transactionForm">
+            <input type="text" id="description" placeholder="Description" required>
+
+            <input type="number" id="amount" placeholder="Amount"
+                min="0.01" step="0.01" required>
+
+            <select id="type">
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+
+            <select id="category">
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">Add Transaction</button>
+        </form>
+
+        <h3>Recent Transactions</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionList"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FEATURE 2 -->
+    <section class="section" id="budget">
+        <h2>Flexible Budget Planner</h2>
+
+        <form id="budgetForm">
+            <select id="budgetCategory">
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="number" id="budgetAmount"
+                placeholder="Monthly Budget" min="0.01" step="0.01" required>
+
+            <button type="submit">Set Budget</button>
+        </form>
+
+        <div id="budgetList" class="card-list"></div>
+    </section>
+
+    <!-- FEATURE 3 -->
+    <section class="section" id="savings">
+        <h2>Savings Goal Tracker</h2>
+
+        <form id="savingsForm">
+            <input type="text" id="goalName" placeholder="Goal Name" required>
+
+            <input type="number" id="targetAmount"
+                placeholder="Target Amount" min="0.01" step="0.01" required>
+
+            <button type="submit">Create Goal</button>
+        </form>
+
+        <div id="savingsList" class="card-list"></div>
+    </section>
+
+    <!-- FEATURE 4 -->
+    <section class="section" id="subscriptions">
+        <h2>Subscription & Recurring Payment Manager</h2>
+
+        <form id="subscriptionForm">
+            <input type="text" id="subscriptionName"
+                placeholder="Subscription Name" required>
+
+            <input type="number" id="subscriptionAmount"
+                placeholder="Amount" min="0.01" step="0.01" required>
+
+            <select id="billingCycle">
+                <option value="Monthly">Monthly</option>
+                <option value="Yearly">Yearly</option>
+            </select>
+
+            <label for="nextPaymentDate">Next Payment Date:</label>
+            <input type="date" id="nextPaymentDate" required>
+
+            <button type="submit">Add Subscription</button>
+        </form>
+
+        <div class="subscription-summary">
+            <h3>Monthly Subscription Cost</h3>
+            <p id="monthlySubscriptionCost">₹0</p>
+        </div>
+
+        <div id="subscriptionList" class="card-list"></div>
+    </section>
+
+    <!-- FEATURE 5 -->
+    <section class="section" id="analytics">
+        <h2>Spending Pattern Analyzer</h2>
+
+        <p class="section-description">
+            Understand your spending habits through category-wise analysis.
+        </p>
+
+        <div class="analytics-summary">
+            <div class="analytics-card">
+                <h3>Total Spending</h3>
+                <p id="analyzedExpenses">₹0</p>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Highest Spending</h3>
+                <p id="highestCategory">No data</p>
+            </div>
+        </div>
+
+        <h3>Category-wise Spending</h3>
+
+        <div id="spendingChart" class="chart-container"></div>
+
+        <h3>Spending Breakdown</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount Spent</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody id="spendingBreakdown"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FEATURE 6 -->
+    <section class="section" id="health">
+        <h2>Financial Health Scorecard</h2>
+
+        <p class="section-description">
+            Understand your financial habits and discover ways to improve them.
+        </p>
+
+        <div class="health-score-card">
+            <h3>Your Financial Health Score</h3>
+
+            <div class="score-circle">
+                <span id="healthScore">0</span>
+                <small>/100</small>
+            </div>
+
+            <h3 id="healthStatus">Add financial data to get started</h3>
+
+            <p id="healthMessage">
+                Your financial health report will appear here.
+            </p>
+        </div>
+
+        <h3>Financial Performance</h3>
+
+        <div class="health-details">
+
+            <div class="health-item">
+                <h4>Savings Rate</h4>
+                <p id="savingsRate">0%</p>
+                <div class="progress-track">
+                    <div class="progress-fill" id="savingsProgress"></div>
+                </div>
+            </div>
+
+            <div class="health-item">
+                <h4>Budget Performance</h4>
+                <p id="budgetPerformance">Not available</p>
+                <div class="progress-track">
+                    <div class="progress-fill" id="budgetProgress"></div>
+                </div>
+            </div>
+
+            <div class="health-item">
+                <h4>Subscription Impact</h4>
+                <p id="subscriptionImpact">0%</p>
+                <div class="progress-track">
+                    <div class="progress-fill" id="subscriptionProgress"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <h3>Improvement Tips</h3>
+
+        <div id="healthTips" class="tips-container"></div>
+
+        <button id="refreshHealth" type="button">
+            Refresh Health Score
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 FinTrack | Personal Finance Tracker</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
